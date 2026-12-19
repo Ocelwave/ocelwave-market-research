@@ -1,102 +1,222 @@
-# Ocelwave — Market Research
+# Ocelwave Market Research
 
-Landing page y encuesta interactiva para validar necesidades de seguridad en aplicaciones después de publicarlas. Incluye panel administrativo privado, almacenamiento en Supabase, control de correo duplicado, exportación CSV y despliegue automático en GitHub Pages.
+**Plataforma de investigación de mercado para validar necesidades de seguridad en aplicaciones publicadas.**
 
-**Responsable del proyecto:** Ocelwave · Erick Cruz  
-**Versión:** 1.0.0  
-**Interfaz:** HTML5, CSS y JavaScript ES Modules  
-**Backend:** Supabase Edge Functions + PostgreSQL + Supabase Auth
+Ocelwave Market Research es una experiencia web de encuesta diseñada para recopilar información de creadores de aplicaciones, desarrolladores, equipos pequeños y personas que utilizan herramientas de inteligencia artificial para construir productos digitales.
+
+El proyecto permite responder de forma anónima o solicitar una auditoría gratuita proporcionando un correo electrónico y la URL pública de la aplicación.
+
+> **Fundador:** Erick Cruz  
+> **Organización:** Ocelwave  
+> **Versión:** 1.0.1  
+> **Estado:** Proyecto de investigación y validación de mercado
 
 ---
 
-## 1. Qué incluye
+## Contenido
+
+- [Descripción general](#descripción-general)
+- [Funcionalidades](#funcionalidades)
+- [Arquitectura](#arquitectura)
+- [Tecnologías](#tecnologías)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Requisitos y configuración](#requisitos-y-configuración)
+- [Base de datos y seguridad](#base-de-datos-y-seguridad)
+- [Panel administrativo](#panel-administrativo)
+- [Privacidad y tratamiento de datos](#privacidad-y-tratamiento-de-datos)
+- [Desarrollo local](#desarrollo-local)
+- [Despliegue](#despliegue)
+- [Verificación antes del lanzamiento](#verificación-antes-del-lanzamiento)
+- [Limitaciones conocidas](#limitaciones-conocidas)
+- [Mantenimiento](#mantenimiento)
+
+---
+
+## Descripción general
+
+La plataforma busca entender cómo se construyen, publican y mantienen aplicaciones digitales, y qué dificultades encuentran sus creadores al protegerlas después de su lanzamiento.
+
+La encuesta recopila información sobre:
+
+- Herramientas utilizadas para crear aplicaciones.
+- Prácticas de revisión de seguridad.
+- Actualizaciones y cambios posteriores a la publicación.
+- Experiencias relacionadas con configuraciones o datos expuestos.
+- Interés en recibir alertas automáticas de seguridad.
+- Disposición a pagar por servicios y herramientas tecnológicas.
+
+Los resultados servirán para evaluar la demanda de una solución de monitoreo de seguridad para aplicaciones creadas con herramientas de desarrollo tradicionales o asistidas por IA.
+
+### Modalidades de participación
+
+**Respuesta anónima**
+
+La persona puede completar la encuesta sin proporcionar correo electrónico ni URL de su aplicación.
+
+**Solicitud de auditoría gratuita**
+
+La persona proporciona un correo electrónico y la URL pública de una aplicación para que Ocelwave pueda revisar la solicitud y darle seguimiento.
+
+La auditoría no se ejecuta automáticamente. Las solicitudes quedan registradas para su revisión y seguimiento manual.
+
+---
+
+## Funcionalidades
+
+### Encuesta pública
+
+- Ocho preguntas con navegación por pasos.
+- Indicador de progreso y transiciones entre preguntas.
+- Preguntas abiertas y de opción múltiple.
+- Validación de campos antes del envío.
+- Selección entre participación anónima y solicitud de auditoría.
+- Solicitud de correo y URL únicamente cuando se elige la auditoría.
+- Pantalla de confirmación después del envío.
+- Diseño adaptable a escritorio, tabletas y dispositivos móviles.
+
+### Panel administrativo
+
+- Inicio de sesión mediante Supabase Auth.
+- Acceso restringido a usuarios autorizados.
+- Consulta de respuestas almacenadas.
+- Búsqueda y filtros por tipo y fecha.
+- Vista de respuestas completas.
+- Exportación CSV de los resultados filtrados.
+
+### Protección y control de envíos
+
+- Validación de los datos en el frontend y nuevamente en el backend.
+- Restricción única de correo para solicitudes de auditoría, sin distinguir mayúsculas y minúsculas.
+- Campo honeypot y límite temporal basado en una huella hash para reducir envíos automatizados.
+- Políticas Row Level Security (RLS) para limitar el acceso a los datos.
+- Las respuestas anónimas se almacenan sin correo electrónico ni URL.
+
+La plataforma no puede garantizar que una misma persona no envíe varias respuestas anónimas.
+
+### Notificaciones
+
+No se envían correos electrónicos automáticos. La confirmación se presenta en pantalla y las solicitudes de auditoría pueden consultarse desde el panel administrativo.
+
+---
+
+## Arquitectura
+
+La solución separa la interfaz pública, el backend y el almacenamiento:
+
+| Capa | Responsabilidad | Tecnología |
+|---|---|---|
+| Interfaz pública | Presentación y encuesta | HTML, CSS y JavaScript |
+| Panel administrativo | Autenticación y consulta de registros | JavaScript y Supabase Auth |
+| API de recepción | Validación y procesamiento de envíos | Supabase Edge Functions |
+| Persistencia | Almacenamiento y restricciones | PostgreSQL |
+| Control de acceso | Autorización y protección de tablas | Supabase RLS |
+| Hosting estático | Publicación de la interfaz | GitHub Pages |
+| Repositorio y CI/CD | Versionado y despliegue | GitHub Actions |
+
+GitHub Pages aloja exclusivamente los archivos estáticos. La base de datos y la función de recepción se ejecutan en Supabase.
+
+### Flujo de envío
+
+1. La persona completa la encuesta.
+2. Selecciona participación anónima o solicitud de auditoría.
+3. El frontend valida los campos y envía la información a la Edge Function `submit-survey`.
+4. La función valida nuevamente la solicitud y aplica controles antiabuso.
+5. Supabase almacena la respuesta en PostgreSQL.
+6. La interfaz muestra el resultado del envío.
+
+---
+
+## Tecnologías
+
+- **HTML5:** estructura semántica.
+- **CSS:** estilos responsive y sistema visual.
+- **JavaScript ES Modules:** lógica de la encuesta y del panel.
+- **Supabase:** backend, autenticación y base de datos.
+- **PostgreSQL:** persistencia de respuestas.
+- **Supabase Edge Functions:** procesamiento seguro de envíos.
+- **GitHub Actions:** automatización del despliegue.
+- **GitHub Pages:** hosting de la interfaz estática.
+
+El frontend utiliza JavaScript modular sin React ni un proceso de compilación. La implementación mantiene una arquitectura ligera adecuada para una encuesta y un panel administrativo de alcance acotado.
+
+---
+
+## Estructura del repositorio
 
 ```text
 ocelwave-market-research/
-├── index.html                     # Encuesta pública
-├── admin.html                     # Panel administrativo privado
-├── privacy.html                   # Aviso de privacidad
+├── index.html
+├── admin.html
+├── privacy.html
 ├── css/
-│   └── styles.css                 # Diseño responsive y tokens visuales
+│   └── styles.css
 ├── js/
-│   ├── config.js                  # Marca, textos, preguntas y configuración pública
-│   ├── supabase-client.js         # Cliente Supabase
-│   ├── app.js                     # Flujo de encuesta, validaciones y envío
-│   └── admin.js                   # Login, registros, filtros y CSV
+│   ├── config.js
+│   ├── supabase-client.js
+│   ├── app.js
+│   └── admin.js
 ├── assets/
-│   └── README.md                  # Indicaciones para agregar un logo
+│   └── README.md
 ├── supabase/
-│   ├── config.toml                # Configuración de Edge Functions
+│   ├── config.toml
 │   ├── migrations/
 │   │   └── 202612180001_initial_schema.sql
 │   └── functions/
 │       └── submit-survey/
-│           └── index.ts           # Backend de recepción y validación
-├── .github/workflows/pages.yml    # Despliegue de GitHub Pages
+│           └── index.ts
+├── .github/
+│   └── workflows/
+│       └── pages.yml
 ├── .nojekyll
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
-### Funcionalidades
+### Archivos principales
 
-- Encuesta de ocho preguntas, una por pantalla, con progreso, navegación y transiciones.
-- Preguntas abiertas con respuestas de hasta 5,000 caracteres y opciones cerradas.
-- Dos modalidades excluyentes: auditoría gratuita o respuesta anónima.
-- Correo y URL pública obligatorios únicamente para solicitar auditoría.
-- Consentimiento general y consentimiento separado para contacto de auditoría.
-- Validación de campos en el navegador y nuevamente en el backend.
-- Índice único insensible a mayúsculas/minúsculas: cada correo puede solicitar auditoría una sola vez.
-- Respuestas anónimas guardadas sin correo ni URL. No se puede garantizar que la misma persona no responda de nuevo de forma anónima.
-- Protección básica contra automatización: campo honeypot y límite temporal por huella hash de red. La dirección IP no se guarda en texto plano en la tabla de respuestas.
-- Panel con acceso autenticado y lista explícita de administradores autorizados.
-- Búsqueda, filtro por tipo y fecha, vista de respuestas completas y exportación CSV de los resultados filtrados.
-- Diseño responsive, accesible por teclado y con soporte para `prefers-reduced-motion`.
-- Aviso de privacidad inicial en español.
-
-**No se envían correos automáticos** ni al participante ni al administrador. La confirmación aparece en pantalla y las solicitudes de auditoría quedan visibles en el panel para que Ocelwave les dé seguimiento manual.
+| Archivo | Descripción |
+|---|---|
+| `index.html` | Encuesta pública |
+| `admin.html` | Panel administrativo |
+| `privacy.html` | Aviso de privacidad |
+| `css/styles.css` | Sistema visual y estilos responsive |
+| `js/config.js` | Configuración pública, textos y preguntas |
+| `js/supabase-client.js` | Inicialización del cliente Supabase |
+| `js/app.js` | Flujo, validaciones y envío de la encuesta |
+| `js/admin.js` | Autenticación, consulta, filtros y exportación |
+| `supabase/migrations/` | Esquema y políticas de base de datos |
+| `supabase/functions/submit-survey/` | Endpoint de recepción de respuestas |
+| `.github/workflows/pages.yml` | Despliegue automático en GitHub Pages |
 
 ---
 
-## 2. Antes de publicar: lo que sí requiere configuración
+## Requisitos y configuración
 
-El ZIP incluye el código, la estructura de datos, las políticas de seguridad y el backend. Sin embargo, ningún ZIP puede crear por sí solo un proyecto en una cuenta externa ni conocer tus credenciales privadas.
+Para ejecutar y mantener el proyecto se necesita:
 
-Hay cuatro pasos inevitables antes de recibir respuestas reales:
+- Una cuenta de GitHub con acceso al repositorio.
+- Un proyecto de Supabase.
+- Supabase CLI para desplegar la Edge Function.
+- Git para actualizar el repositorio.
+- Un navegador moderno.
 
-1. Crear un proyecto de Supabase y copiar su URL y clave pública.
-2. Ejecutar la migración SQL y desplegar la Edge Function.
-3. Crear la cuenta administrativa y autorizar su UUID en `admin_users`.
-4. Completar el domicilio y el medio de contacto del responsable en `privacy.html` antes de hacer pública la encuesta.
+### 1. Configurar Supabase
 
-No introduzcas una clave `service_role` o `secret` en archivos del navegador, GitHub o `js/config.js`.
+Crea un proyecto desde [Supabase Dashboard](https://supabase.com/dashboard).
 
----
+En **SQL Editor → New query**, ejecuta el contenido de:
 
-## 3. Crear la base de datos en Supabase
+```text
+supabase/migrations/202612180001_initial_schema.sql
+```
 
-1. Crea un proyecto en [Supabase](https://supabase.com/dashboard).
-2. Abre **SQL Editor → New query**.
-3. Copia y ejecuta el contenido de:
+La migración crea las tablas, índices, restricciones, políticas RLS y funciones auxiliares necesarias para el funcionamiento de la plataforma.
 
-   `supabase/migrations/202612180001_initial_schema.sql`
+### 2. Desplegar la Edge Function
 
-Esto crea las tablas `survey_responses`, `admin_users` y `submission_rate_limits`, los índices, las restricciones, las políticas RLS y la función de control de envíos.
-
-### Qué protege la base de datos
-
-- El público no tiene permisos para leer directamente las respuestas.
-- El público tampoco inserta registros directamente; el envío pasa por la Edge Function.
-- Solo usuarios autenticados que estén incluidos en `admin_users` pueden leer las respuestas.
-- La clave de servicio se usa únicamente en el entorno backend de Supabase.
-- Un índice único impide repetir un correo, incluso si se escribe con mayúsculas diferentes.
-
----
-
-## 4. Desplegar el backend
-
-Instala [Supabase CLI](https://supabase.com/docs/guides/cli) y abre una terminal en la carpeta raíz del proyecto.
+Instala [Supabase CLI](https://supabase.com/docs/guides/cli) y abre una terminal en la raíz del repositorio.
 
 ```bash
 supabase login
@@ -104,47 +224,26 @@ supabase link --project-ref TU_PROJECT_REF
 supabase functions deploy submit-survey
 ```
 
-La Edge Function utiliza las variables de entorno que Supabase proporciona en su runtime, incluida `SUPABASE_SERVICE_ROLE_KEY`. Esa clave nunca se copia al frontend.
+Sustituye `TU_PROJECT_REF` por el identificador real del proyecto.
 
-### Configurar el secreto anti-abuso
+Si utilizas `npx` para ejecutar la CLI, antepone `npx` a los comandos correspondientes.
 
-La función necesita un secreto aleatorio privado para generar huellas hash temporales. En PowerShell puedes crear uno y guardarlo directamente en Supabase:
+### 3. Configurar el secreto antiabuso
+
+La función necesita un valor aleatorio privado para generar huellas hash temporales. En PowerShell, genera y registra el secreto directamente en Supabase:
 
 ```powershell
 $salt = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
 supabase secrets set RATE_LIMIT_SALT="$salt"
 ```
 
-No subas ese valor a GitHub. La función aplica un límite orientativo de veinte envíos por huella de red por hora y limpia huellas antiguas durante los envíos posteriores. Es una barrera básica contra abuso, no una garantía contra ataques distribuidos.
+No publiques el valor generado ni lo incluyas en archivos del frontend o en el repositorio.
 
----
+El límite configurado es una protección básica contra abuso, no una defensa completa contra ataques distribuidos.
 
-## 5. Crear tu usuario del panel
+### 4. Configurar las credenciales públicas del frontend
 
-1. En Supabase abre **Authentication → Users**.
-2. Crea manualmente un usuario con tu correo y una contraseña robusta. No habilites el registro público de usuarios para esta aplicación.
-3. Copia el UUID de ese usuario.
-4. En **SQL Editor** ejecuta esta consulta, sustituyendo el UUID:
-
-```sql
-insert into public.admin_users (user_id)
-values ('PEGA_AQUI_EL_UUID_DEL_USUARIO')
-on conflict (user_id) do nothing;
-```
-
-Solo las cuentas incluidas en `admin_users` pueden consultar respuestas. Con el esquema incluido no hay una pantalla pública para registrarse como administrador.
-
-El panel estará en:
-
-`https://TU_USUARIO.github.io/TU_REPOSITORIO/admin.html`
-
-El enlace no es una medida de seguridad: la protección real está en Supabase Auth, la allowlist `admin_users` y las políticas RLS.
-
----
-
-## 6. Conectar la página con Supabase
-
-Abre `js/config.js` y modifica solamente estos valores:
+Abre `js/config.js` y configura la URL del proyecto y la clave pública:
 
 ```js
 supabase: {
@@ -154,100 +253,180 @@ supabase: {
 },
 ```
 
-Los datos se encuentran en Supabase, dentro de **Project Settings → API** o la sección de API Keys de tu proyecto.
+La URL y la clave publishable (o la clave `anon` heredada) se obtienen desde la configuración de API de Supabase.
 
-La publishable/anon key está diseñada para identificar el proyecto en el navegador; no equivale a una contraseña. Su exposición solo es aceptable porque las políticas RLS restringen el acceso. **No pegues aquí `service_role`, `secret` ni ninguna credencial privada.**
+**Nunca incluyas en el frontend** una contraseña de base de datos, `service_role`, `secret key`, token de acceso de Supabase CLI o cualquier otra credencial privada.
 
-En la misma sección `CONFIG` puedes cambiar el nombre de marca, textos, tiempo estimado y preguntas. Los IDs de las preguntas (`tool_used`, `security_review`, etc.) deben conservarse si no vas a modificar también la validación del backend, SQL y panel.
-
----
-
-## 7. Aviso de privacidad antes del lanzamiento
-
-El archivo `privacy.html` contiene un borrador claro con las finalidades, los datos que se recaban, la opción anónima y el seguimiento de auditorías.
-
-Antes de recibir datos reales, completa la sección **Responsable** con:
-
-- La identidad y el domicilio de contacto del responsable.
-- Un medio directo y funcional para recibir solicitudes relacionadas con datos personales y derechos ARCO.
-
-No inventes un domicilio o correo. Debe ser información real y un canal que revises. El aviso incluido es una base de proyecto, no sustituye una revisión jurídica. La legislación mexicana contempla información específica en el aviso de privacidad; revisa el texto legal aplicable antes del lanzamiento.
+La clave pública puede estar en el navegador; la seguridad de los datos depende de las políticas RLS y de la validación del backend.
 
 ---
 
-## 8. Publicar en GitHub Pages
+## Base de datos y seguridad
 
-1. Crea un repositorio en GitHub y sube el contenido de esta carpeta a la raíz.
-2. El workflow incluido se ejecuta al hacer push a la rama `main`. Si tu rama principal tiene otro nombre, cambia `branches: [main]` en `.github/workflows/pages.yml`.
-3. En GitHub abre **Settings → Pages**.
-4. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-5. Haz push a `main`. GitHub Actions publicará los archivos estáticos.
+El esquema utiliza las siguientes tablas:
 
-GitHub Pages solo aloja la interfaz estática. La base de datos y el backend se ejecutan en Supabase; por eso no se intenta ejecutar SQL ni TypeScript de servidor en GitHub Pages.
+| Tabla | Propósito |
+|---|---|
+| `survey_responses` | Respuestas de la encuesta y datos de contacto cuando se solicita auditoría |
+| `admin_users` | Lista de usuarios autorizados para consultar el panel |
+| `submission_rate_limits` | Datos auxiliares para limitar envíos automatizados |
 
-Documentación oficial: [GitHub Pages — configurar el origen de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+### Acceso a los datos
 
----
-
-## 9. Probar antes de compartir
-
-Haz estas pruebas desde una ventana normal y otra privada:
-
-1. Envía una respuesta anónima y confirma que aparece en el panel sin correo ni URL.
-2. Envía una solicitud de auditoría con correo y URL de prueba.
-3. Intenta enviar otra solicitud con el mismo correo (incluyendo una versión en mayúsculas); debe rechazarse como duplicada.
-4. Comprueba que la vista de detalle conserva completas las respuestas abiertas.
-5. Exporta CSV y verifica acentos, saltos de línea y caracteres especiales.
-6. Prueba la página en móvil y escritorio.
-7. Inicia sesión con una cuenta que no esté en `admin_users`; no debe poder consultar registros.
-
-No utilices datos personales reales durante las pruebas. Elimina los registros de prueba desde el panel de base de datos antes de compartir la encuesta.
+- Los visitantes no pueden leer directamente las respuestas.
+- Los envíos pasan por la Edge Function.
+- Solo los usuarios autenticados y autorizados en `admin_users` pueden consultar registros.
+- La clave de servicio se utiliza únicamente en el entorno backend de Supabase.
+- La restricción única de correo evita solicitudes de auditoría duplicadas, incluso cuando cambia el uso de mayúsculas.
 
 ---
 
-## 10. Ejecutar una vista local
+## Panel administrativo
 
-Como es un proyecto estático, puedes levantar un servidor local desde la carpeta raíz:
+Para crear el acceso:
+
+1. En Supabase, abre **Authentication → Users**.
+2. Crea manualmente el usuario administrativo.
+3. Copia el UUID de la cuenta.
+4. En **SQL Editor**, autoriza ese UUID:
+
+```sql
+INSERT INTO public.admin_users (user_id)
+VALUES ('PEGA_AQUI_EL_UUID_DEL_USUARIO')
+ON CONFLICT (user_id) DO NOTHING;
+```
+
+No habilites el registro público de administradores.
+
+El panel se encuentra en:
+
+```text
+https://TU_USUARIO.github.io/TU_REPOSITORIO/admin.html
+```
+
+Conocer la dirección del panel no concede acceso. La protección depende de Supabase Auth, la lista `admin_users` y las políticas RLS.
+
+---
+
+## Privacidad y tratamiento de datos
+
+El archivo `privacy.html` contiene el aviso de privacidad del proyecto.
+
+Antes de publicar o recopilar datos personales, revisa y completa la información real del responsable, incluyendo:
+
+- Identidad del responsable.
+- Domicilio de contacto.
+- Medio funcional para recibir solicitudes relacionadas con datos personales y derechos ARCO.
+
+No publiques información ficticia ni utilices un canal de contacto que no puedas atender.
+
+El aviso incluido es una base informativa del proyecto y no sustituye una revisión jurídica. Verifica que el contenido cumpla la legislación mexicana aplicable antes del lanzamiento.
+
+---
+
+## Desarrollo local
+
+Desde la carpeta raíz del proyecto puedes iniciar un servidor estático con Python:
 
 ```bash
 python -m http.server 8080
 ```
 
-Después abre `http://localhost:8080`. La encuesta solo enviará registros cuando hayas configurado Supabase y desplegado la Edge Function.
+Abre en el navegador:
+
+```text
+http://localhost:8080
+```
+
+También puedes utilizar una extensión como Live Server en Visual Studio Code.
+
+La navegación de la encuesta funciona de manera independiente de Supabase. Para enviar respuestas y utilizar el panel se requiere que la configuración de Supabase esté completa.
 
 ---
 
-## 11. Notas técnicas y límites
+## Despliegue
 
-- El frontend es JavaScript modular sin React. Para una encuesta ligera, no hace falta incorporar un framework ni un proceso de compilación.
-- La auditoría no se ejecuta automáticamente: la solicitud queda registrada para que Erick/Ocelwave revise el caso y contacte a la persona manualmente.
-- La URL se almacena como la proporciona el participante. El backend no navega a esa URL ni intenta iniciar sesión en la aplicación.
-- La URL debe ser pública y el usuario debe estar autorizado para compartirla.
-- El formulario no evita de forma infalible respuestas anónimas repetidas; hacerlo exigiría un identificador adicional y reduciría el anonimato.
-- La deduplicación de correo aplica a solicitudes de auditoría, que son las únicas que recogen correo.
-- El límite antiabuso es básico. Si la campaña recibe tráfico alto, añade un proveedor CAPTCHA y observabilidad.
-- El panel no incluye borrado masivo ni cambio de roles para evitar acciones destructivas accidentales.
-- Revisa periódicamente accesos administrativos, respuestas almacenadas y necesidades de conservación de datos.
+El repositorio incluye un workflow de GitHub Actions en:
+
+```text
+.github/workflows/pages.yml
+```
+
+Para publicar:
+
+1. Sube el proyecto a la rama `main`.
+2. En GitHub abre **Settings → Pages**.
+3. En **Build and deployment → Source**, selecciona **GitHub Actions**.
+4. Comprueba el resultado en la pestaña **Actions**.
+5. Cuando el workflow finalice correctamente, abre la URL de GitHub Pages.
+
+El workflow prepara los archivos estáticos y los publica automáticamente en cada push a `main`.
+
+GitHub Pages no ejecuta el backend ni la base de datos; esos servicios permanecen en Supabase.
 
 ---
 
-© Ocelwave · Una iniciativa de Erick Cruz.
+## Verificación antes del lanzamiento
 
-Referencias oficiales adicionales: [Supabase — Secure your data](https://supabase.com/docs/guides/database/secure-data) y [Ley Federal de Protección de Datos Personales en Posesión de los Particulares, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf).
+Antes de compartir la encuesta públicamente, verifica:
+
+- [ ] La página abre correctamente en escritorio y móvil.
+- [ ] Las ocho preguntas se pueden completar.
+- [ ] La navegación hacia adelante y atrás funciona.
+- [ ] Una respuesta anónima se almacena sin correo ni URL.
+- [ ] Una solicitud de auditoría se almacena con correo y URL.
+- [ ] Un correo ya utilizado para una auditoría se rechaza como duplicado.
+- [ ] Las respuestas abiertas se conservan completas.
+- [ ] La exportación CSV conserva acentos y saltos de línea.
+- [ ] El panel requiere autenticación.
+- [ ] Una cuenta no autorizada no puede consultar respuestas.
+- [ ] El aviso de privacidad está completo y accesible.
+- [ ] No hay errores relevantes en la consola del navegador.
+
+Utiliza datos ficticios durante las pruebas y elimina los registros de prueba antes de iniciar la recopilación real.
 
 ---
 
-## Actualización 1.0.1 — tema oscuro y carga inicial
+## Limitaciones conocidas
 
-Esta revisión sustituye por completo `css/styles.css` con el tema oscuro de Ocelwave: fondo negro, tipografía clara y azul cielo como acento.
+- La auditoría gratuita no se ejecuta automáticamente; las solicitudes se revisan manualmente.
+- La URL proporcionada se almacena como dato. La plataforma no navega a ella ni intenta autenticarse en la aplicación.
+- La persona que participa debe tener autorización para compartir la URL de su aplicación.
+- No se puede garantizar la deduplicación de participantes anónimos sin introducir un identificador adicional.
+- La deduplicación por correo aplica a solicitudes de auditoría.
+- La protección antiabuso es básica; una campaña de alto tráfico puede requerir CAPTCHA, observabilidad y controles adicionales.
+- No se envían notificaciones por correo electrónico.
+- El panel no incluye borrado masivo ni administración de roles desde la interfaz.
 
-También corrige la inicialización del frontend: la librería de Supabase ahora se carga de forma diferida únicamente cuando se intenta enviar una respuesta o iniciar una sesión administrativa. Por eso, el botón **Comenzar encuesta** y la navegación por las ocho preguntas ya no dependen de que el CDN de Supabase esté disponible.
+---
 
-Si actualizas una instalación existente, reemplaza estos archivos conservando sus rutas:
+## Mantenimiento
 
-- `css/styles.css`
-- `js/app.js`
-- `js/supabase-client.js`
-- `js/admin.js`
+Para actualizar el proyecto:
 
-El envío de respuestas y el acceso al panel siguen requiriendo que Supabase esté configurado y desplegado siguiendo las instrucciones de este README.
+1. Realiza los cambios en una rama de trabajo o directamente en `main`, según tu flujo de desarrollo.
+2. Prueba localmente la encuesta y el panel.
+3. Revisa que no se hayan agregado secretos al repositorio.
+4. Guarda los cambios mediante Git.
+5. Sube los cambios a GitHub.
+6. Verifica el resultado del workflow de GitHub Actions.
+
+Revisa periódicamente los usuarios administrativos, las respuestas almacenadas, los permisos y los plazos de conservación de datos.
+
+---
+
+## Créditos
+
+**Ocelwave**  
+Fundador: **Erick Cruz**
+
+© Ocelwave. Todos los derechos reservados.
+
+### Referencias técnicas
+
+- [Supabase Documentation](https://supabase.com/docs)
+- [Supabase — Secure your data](https://supabase.com/docs/guides/database/secure-data)
+- [Supabase CLI](https://supabase.com/docs/guides/cli)
+- [GitHub Pages](https://docs.github.com/en/pages)
+- [GitHub Actions](https://docs.github.com/en/actions)
+
