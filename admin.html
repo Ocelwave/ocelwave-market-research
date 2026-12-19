@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel administrativo — Ocelwave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/admin.js"></script>
+</head>
+<body class="admin-body">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="site-shell admin-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Ocelwave, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>ocelwave</span>
+      </a>
+      <div class="topbar-meta">ADMIN CONSOLE <span class="admin-lock" aria-hidden="true">⌑</span></div>
+    </header>
+
+    <main class="admin-main">
+      <section class="login-panel" id="login-panel">
+        <div class="eyebrow">PRIVATE WORKSPACE</div>
+        <h1>Panel administrativo</h1>
+        <p class="muted-copy">Accede para consultar las respuestas de investigación y las solicitudes de auditoría.</p>
+        <form id="login-form" class="login-form">
+          <label class="field-label" for="admin-email">Correo administrativo</label>
+          <input class="text-input" id="admin-email" name="email" type="email" autocomplete="username" required placeholder="tu correo">
+          <label class="field-label" for="admin-password">Contraseña</label>
+          <input class="text-input" id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Contraseña">
+          <div class="form-error" id="login-error" role="alert" hidden></div>
+          <button class="button button-primary button-full" id="login-button" type="submit">Iniciar sesión <span class="button-arrow" aria-hidden="true">→</span></button>
+        </form>
+        <p class="login-footnote">El acceso se administra desde Supabase. No existe registro público.</p>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <div class="eyebrow">OCELWAVE / RESEARCH</div>
+            <h1>Respuestas</h1>
+            <p class="muted-copy">Resumen de participación y solicitudes de auditoría.</p>
+          </div>
+          <button class="button button-quiet" id="signout-button" type="button">Cerrar sesión <span aria-hidden="true">↗</span></button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><span>Total de respuestas</span><strong id="metric-total">—</strong><small>Registros disponibles</small></article>
+          <article class="metric-card"><span>Auditorías solicitadas</span><strong id="metric-audits">—</strong><small>Personas que dejaron correo y URL</small></article>
+          <article class="metric-card"><span>Respuestas anónimas</span><strong id="metric-anonymous">—</strong><small>Sin correo ni URL</small></article>
+        </div>
+
+        <section class="records-panel">
+          <div class="records-heading">
+            <div><h2>Registros</h2><p class="muted-copy" id="records-count">Cargando respuestas…</p></div>
+            <button class="button button-primary" id="export-button" type="button" disabled><span aria-hidden="true">↓</span> Exportar CSV</button>
+          </div>
+          <div class="filters-row">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Buscar correo, URL o respuesta…" aria-label="Buscar registros"></label>
+            <select class="filter-select" id="status-filter" aria-label="Filtrar por tipo"><option value="all">Todos los registros</option><option value="audit">Solicitaron auditoría</option><option value="anonymous">Anónimos</option></select>
+            <input class="filter-date" type="date" id="date-from" aria-label="Desde la fecha">
+            <input class="filter-date" type="date" id="date-to" aria-label="Hasta la fecha">
+          </div>
+          <div class="table-wrap">
+            <table class="records-table">
+              <thead><tr><th>Fecha</th><th>Herramienta</th><th>Participación</th><th>Contacto / URL</th><th></th></tr></thead>
+              <tbody id="records-body"><tr><td colspan="5" class="table-empty">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footnote" id="table-footnote">Los registros se muestran del más reciente al más antiguo.</div>
+        </section>
+        <div class="dashboard-error" id="dashboard-error" role="alert" hidden></div>
+      </section>
+    </main>
+    <footer class="site-footer admin-footer"><div class="footer-rule"></div><div class="footer-content"><div class="footer-brand"><strong>ocelwave</strong><span>Private administration</span></div><div class="footer-links"><a href="./index.html">Volver a la encuesta</a></div></div></footer>
+  </div>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-heading"><div><div class="eyebrow">RESPONSE DETAIL</div><h2 id="detail-title">Detalle de respuesta</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">×</button></div>
+    <div id="detail-content" class="detail-content"></div>
+  </dialog>
+</body>
+</html>

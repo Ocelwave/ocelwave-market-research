@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="description" content="Comparte tu experiencia construyendo y manteniendo aplicaciones. Ayuda a Ocelwave a investigar cómo se gestiona la seguridad después de publicar una app.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ocelwave — Investigación de mercado">
+  <meta property="og:description" content="Una encuesta breve para entender los retos de seguridad de las aplicaciones después de publicarlas.">
+  <title>Ocelwave — Investigación de mercado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Ocelwave, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>ocelwave</span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span> Investigación independiente</div>
+    </header>
+
+    <main id="main-content">
+      <section class="intro-panel" id="welcome-panel">
+        <div class="eyebrow"><span class="eyebrow-line"></span> MARKET RESEARCH <span class="eyebrow-line"></span></div>
+        <h1 id="hero-title">Publicar una app es solo el comienzo.</h1>
+        <p class="intro-copy" id="hero-subtitle">Queremos conocer cómo creadores, equipos y negocios mantienen sus aplicaciones después de lanzarlas. Tu experiencia puede ayudar a entender mejor ese reto.</p>
+        <div class="intro-facts" aria-label="Detalles de la encuesta">
+          <div class="fact-item"><span class="fact-icon">◷</span><span id="estimated-time">4–6 minutos</span></div>
+          <span class="fact-divider" aria-hidden="true"></span>
+          <div class="fact-item"><span class="fact-icon">↗</span><span>8 preguntas</span></div>
+          <span class="fact-divider" aria-hidden="true"></span>
+          <div class="fact-item"><span class="fact-icon">◇</span><span>Auditoría opcional</span></div>
+        </div>
+        <button class="button button-primary button-large" id="start-button" type="button">
+          Comenzar encuesta <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-hint">Tus respuestas se utilizarán para investigación. Puedes participar sin compartir tu correo.</p>
+      </section>
+
+      <section class="survey-panel" id="survey-panel" hidden aria-label="Encuesta Ocelwave">
+        <div class="survey-topline">
+          <span class="step-kicker" id="step-kicker">PREGUNTA 01 DE 08</span>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso de la encuesta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <span class="progress-fill" id="progress-fill"></span>
+        </div>
+
+        <form id="survey-form" novalidate>
+          <div class="question-area" id="question-area" aria-live="polite"></div>
+          <div class="form-error" id="question-error" role="alert" hidden></div>
+          <div class="form-navigation" id="question-navigation">
+            <button class="button button-quiet" id="back-button" type="button" disabled><span aria-hidden="true">←</span> Anterior</button>
+            <button class="button button-primary" id="next-button" type="button">Continuar <span class="button-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="confirmation-panel" id="confirmation-panel" hidden aria-live="polite">
+        <div class="confirmation-icon" aria-hidden="true"><span>✓</span></div>
+        <div class="eyebrow">RESPUESTA REGISTRADA</div>
+        <h2 id="confirmation-title">Gracias por participar.</h2>
+        <p class="intro-copy" id="confirmation-copy">Tu experiencia aporta información valiosa a esta investigación.</p>
+        <a class="button button-primary button-large" href="./index.html">Volver al inicio <span class="button-arrow" aria-hidden="true">→</span></a>
+      </section>
+
+      <noscript>
+        <div class="setup-notice">Esta encuesta necesita JavaScript habilitado para funcionar.</div>
+      </noscript>
+      <div class="setup-notice" id="setup-notice" hidden></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-content">
+        <div class="footer-brand"><strong>ocelwave</strong><span>Technology, built with intention.</span></div>
+        <div class="footer-links"><a href="./privacy.html">Aviso de privacidad</a><span aria-hidden="true">·</span><span id="founder-credit">Una iniciativa de Erick Cruz</span></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+[functions.submit-survey]
+# La encuesta es pública. La función valida el cuerpo, aplica rate limit
+# y escribe mediante la service role key guardada en el runtime de Supabase.
+verify_jwt = false

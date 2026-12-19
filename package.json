@@ -1,0 +1,13 @@
+{
+  "name": "ocelwave-market-research",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Encuesta de investigación de mercado de Ocelwave con panel administrativo y backend Supabase.",
+  "scripts": {
+    "serve": "python -m http.server 8080"
+  },
+  "devDependencies": {
+    "supabase": "^3.7.0"
+  }
+}
